@@ -20,6 +20,38 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Drizzle + Turso Setup
+
+1. Copy the environment file:
+
+```bash
+cp .env.example .env.local
+```
+
+2. Add your Turso credentials to `.env.local`:
+
+```bash
+TURSO_DATABASE_URL=libsql://<db>-<org>.turso.io
+TURSO_AUTH_TOKEN=<token>
+```
+
+3. Generate and apply migrations:
+
+```bash
+bun run db:generate
+bun run db:migrate
+```
+
+Useful database commands:
+
+```bash
+bun run db:push
+bun run db:studio
+```
+
+The Drizzle config lives in `drizzle.config.ts`.
+The database client and schema live in `src/db/client.ts` and `src/db/schema.ts`.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
